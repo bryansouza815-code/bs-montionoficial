@@ -6,12 +6,15 @@
     <title>BS Montion | Comerciais Audiovisuais Profissionais a partir de R$ 50</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fontes Google -->
+    <!-- Fontes Google: Inter e Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
     <!-- Ícones Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- GSAP + ScrollTrigger para animações fluidas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -28,20 +31,66 @@
         body {
             background-color: #0d1117;
             color: #f1f5f9;
+            overflow-x: hidden;
         }
+        /* Brilho azul-aço metálico inspirado na logo */
         .steel-glow {
             box-shadow: 0 0 80px -20px rgba(125, 179, 208, 0.28);
         }
+        /* Gradiente cromado/prata nos títulos */
         .metallic-text {
             background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #7db3d0 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        /* Botão metálico com feixe de brilho ao passar o mouse */
         .metallic-btn {
+            position: relative;
+            overflow: hidden;
             background: linear-gradient(135deg, #e2e8f0 0%, #94b8cc 100%);
         }
         .metallic-btn:hover {
             background: linear-gradient(135deg, #ffffff 0%, #b3d0e0 100%);
+        }
+        .metallic-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.65s ease;
+        }
+        .metallic-btn:hover::after {
+            left: 140%;
+        }
+        /* Microinteração de elevação suave nos cards */
+        .interactive-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .interactive-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px -15px rgba(125, 179, 208, 0.22);
+        }
+        /* Luz ambiente pulsando atrás do Hero */
+        @keyframes ambientPulse {
+            0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.7; }
+            50% { transform: translate(-50%, 12px) scale(1.08); opacity: 1; }
+        }
+        .ambient-glow {
+            animation: ambientPulse 6s ease-in-out infinite;
+        }
+        /* Faixa sutil de luzes natalinas no topo */
+        @keyframes lightsShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .christmas-lights {
+            background: linear-gradient(90deg, #dc2626, #f59e0b, #7db3d0, #dc2626, #e2e8f0, #f59e0b, #dc2626);
+            background-size: 200% 100%;
+            animation: lightsShimmer 5s linear infinite;
         }
         /* Foco visível claro para navegação por teclado (Acessibilidade WCAG) */
         a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
@@ -51,6 +100,57 @@
     </style>
 </head>
 <body class="antialiased selection:bg-sky-300 selection:text-slate-950">
+
+    <!-- ==================== NEVE ANIMADA EM CANVAS (LEVE E RESPONSIVA) ==================== -->
+    <canvas id="snow-canvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-30"></canvas>
+
+    <!-- ==================== ABERTURA DE IMPACTO NATALINA (INTRO OVERLAY) ==================== -->
+    <div id="intro-overlay" aria-hidden="true" class="fixed inset-0 z-[100] bg-[#090c10] flex flex-col items-center justify-center px-6 overflow-hidden">
+        <!-- Brilho suave natalino no fundo da intro -->
+        <div class="absolute w-[340px] h-[340px] bg-red-600/15 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="relative flex flex-col items-center">
+            <div id="intro-badge" class="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-slate-100 via-slate-300 to-[#6a9bb5] text-slate-950 font-display font-extrabold text-3xl flex items-center justify-center shadow-2xl shadow-sky-400/25 border border-white/50 mb-5">
+                BS
+                <!-- Gorro de Papai Noel SVG estiloso -->
+                <svg class="absolute -top-6 -right-4 w-14 h-14 drop-shadow-lg pointer-events-none" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 38C14 20 29 10 46 14C51 15 55 21 56 29C50 24 41 25 36 32L12 38Z" fill="url(#hatRedIntro)"/>
+                    <rect x="8" y="34" width="34" height="9" rx="4.5" transform="rotate(-12 8 34)" fill="#F8FAFC"/>
+                    <circle cx="55" cy="30" r="5.5" fill="#FFFFFF"/>
+                    <defs>
+                        <linearGradient id="hatRedIntro" x1="12" y1="12" x2="54" y2="34" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#EF4444"/>
+                            <stop offset="1" stop-color="#991B1B"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="overflow-hidden">
+                <p id="intro-title" class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white">
+                    BS <span class="metallic-text">MONTION</span>
+                </p>
+            </div>
+            <p id="intro-sub" class="text-[11px] uppercase tracking-[0.25em] text-amber-200/90 mt-2 text-center font-semibold">
+                ESPECIAL DE NATAL • COMERCIAIS &amp; LOCUÇÃO
+            </p>
+            <div class="w-48 h-[3px] bg-slate-800 rounded-full overflow-hidden mt-5">
+                <div id="intro-bar" class="h-full w-0 bg-gradient-to-r from-red-600 via-slate-100 to-amber-300"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controles flutuantes da prévia: Ligar/Desligar Neve e Rever Abertura -->
+    <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2">
+        <button type="button" id="snow-toggle-btn" onclick="toggleSnow()" aria-label="Ligar ou desligar neve"
+                class="inline-flex items-center gap-1.5 bg-[#141a22]/90 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold px-3 py-2.5 rounded-xl shadow-xl backdrop-blur-md transition-all cursor-pointer">
+            <i data-lucide="snowflake" aria-hidden="true" class="w-3.5 h-3.5 text-sky-300"></i>
+            <span id="snow-toggle-label">Neve: ON</span>
+        </button>
+        <button type="button" onclick="replayIntro()" aria-label="Rever animação de abertura"
+                class="inline-flex items-center gap-2 bg-[#141a22]/90 hover:bg-slate-800 text-sky-300 border border-sky-300/30 text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-xl backdrop-blur-md transition-all cursor-pointer">
+            <i data-lucide="rotate-ccw" aria-hidden="true" class="w-3.5 h-3.5"></i>
+            <span>Rever Abertura</span>
+        </button>
+    </div>
 
     <!-- Link de Acessibilidade para Navegação por Teclado -->
     <a href="#conteudo-principal"
@@ -67,13 +167,20 @@
     </div>
 
     <!-- ==================== BARRA DE NAVEGAÇÃO ==================== -->
-    <header class="sticky top-0 z-40 bg-[#0d1117]/95 backdrop-blur-lg border-b border-slate-800/80">
+    <header id="site-header" class="sticky top-0 z-40 bg-[#0d1117]/95 backdrop-blur-lg border-b border-slate-800/80">
+        <!-- Faixa superior fina de brilho natalino -->
+        <div aria-hidden="true" class="h-[3px] w-full christmas-lights"></div>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
             <!-- Marca BS Montion -->
             <a href="#topo" aria-label="BS Montion - Voltar ao início" class="flex items-center gap-3 rounded-xl">
                 <div aria-hidden="true" class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-slate-200 via-slate-300 to-[#6a9bb5] text-slate-950 font-display font-extrabold text-lg flex items-center justify-center shadow-lg shadow-sky-400/20 border border-white/40">
                     BS
-                    <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-red-600 border-2 border-[#0d1117]" title="Edição Especial"></span>
+                    <!-- Mini Gorro de Papai Noel SVG -->
+                    <svg class="absolute -top-3.5 -right-2.5 w-7 h-7 drop-shadow pointer-events-none" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 38C14 20 29 10 46 14C51 15 55 21 56 29C50 24 41 25 36 32L12 38Z" fill="#DC2626"/>
+                        <rect x="8" y="34" width="34" height="9" rx="4.5" transform="rotate(-12 8 34)" fill="#F8FAFC"/>
+                        <circle cx="55" cy="30" r="5.5" fill="#FFFFFF"/>
+                    </svg>
                 </div>
                 <div>
                     <span class="font-display font-extrabold text-lg tracking-tight text-white block leading-none">
@@ -107,48 +214,51 @@
 
         <!-- ==================== SEÇÃO PRINCIPAL + VÍDEO EM DESTAQUE ==================== -->
         <section id="topo" aria-labelledby="titulo-principal" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
-            <div aria-hidden="true" class="absolute top-10 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-sky-400/12 blur-[140px] rounded-full pointer-events-none"></div>
+            <div aria-hidden="true" class="ambient-glow absolute top-10 left-1/2 w-[560px] h-[360px] bg-sky-400/15 blur-[140px] rounded-full pointer-events-none"></div>
+            <div aria-hidden="true" class="absolute top-24 left-1/4 w-[300px] h-[220px] bg-red-600/10 blur-[130px] rounded-full pointer-events-none"></div>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     
                     <!-- Coluna Esquerda: Texto e Chamada -->
                     <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141a22] border border-slate-700/80 text-slate-200 text-xs font-semibold">
-                            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-red-500"></span>
-                            <span>Vídeos de 15s, 20s e 30s • Avulsos e Pacotes</span>
+                        <div class="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-red-950/80 via-[#141a22] to-[#141a22] border border-red-500/40 text-slate-100 text-xs font-semibold shadow-lg shadow-red-950/30">
+                            <span aria-hidden="true">🎄</span>
+                            <span>Especial de Natal • Vídeos de 15s, 20s e 30s</span>
                         </div>
 
                         <h1 id="titulo-principal" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-white leading-[1.14] tracking-tight">
-                            Comerciais com <span class="metallic-text">edição profissional</span> e locução para destacar o seu negócio.
+                            <span class="block overflow-hidden"><span class="hero-line block">Comerciais com</span></span>
+                            <span class="block overflow-hidden"><span class="hero-line block metallic-text">edição profissional</span></span>
+                            <span class="block overflow-hidden"><span class="hero-line block">para vender mais no <span class="text-red-400">Natal.</span></span></span>
                         </h1>
 
-                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        <p class="hero-fade text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
                             Produzimos vídeos promocionais dinâmicos com edição audiovisual e locução comercial para <strong class="text-white">lojas físicas, prestadores de serviços, marcas, alimentos, eletrônicos, estética, eventos e qualquer segmento</strong> a partir de <strong class="text-sky-300">R$ 50 por vídeo</strong>.
                         </p>
 
                         <!-- Especificações do Serviço -->
                         <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg mx-auto lg:mx-0">
-                            <div class="bg-[#141a22] border border-slate-800 p-3.5 rounded-2xl text-center">
-                                <p class="font-display font-extrabold text-xl sm:text-2xl text-sky-300">R$ 50</p>
+                            <div class="hero-stat bg-[#141a22] border border-slate-800 p-3.5 rounded-2xl text-center">
+                                <p class="font-display font-extrabold text-xl sm:text-2xl text-sky-300">R$ <span class="counter" data-target="50">50</span></p>
                                 <p class="text-xs text-slate-400 mt-0.5">A partir de</p>
                             </div>
-                            <div class="bg-[#141a22] border border-slate-800 p-3.5 rounded-2xl text-center">
+                            <div class="hero-stat bg-[#141a22] border border-slate-800 p-3.5 rounded-2xl text-center">
                                 <p class="font-display font-extrabold text-xl sm:text-2xl text-white">15s–30s</p>
                                 <p class="text-xs text-slate-400 mt-0.5">Durações</p>
                             </div>
-                            <div class="bg-[#141a22] border border-slate-800 p-3.5 rounded-2xl text-center">
+                            <div class="hero-stat bg-[#141a22] border border-slate-800 p-3.5 rounded-2xl text-center">
                                 <p class="font-display font-extrabold text-xl sm:text-2xl text-white">Pacotes</p>
                                 <p class="text-xs text-slate-400 mt-0.5">Com Desconto</p>
                             </div>
                         </div>
 
                         <!-- Botões CTA -->
-                        <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <div class="hero-fade pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
                             <a href="#valor"
                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 metallic-btn text-slate-950 font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl shadow-sky-400/15 transition-all">
-                                <i data-lucide="tag" aria-hidden="true" class="w-5 h-5"></i>
-                                <span>Ver Preços e Pacotes</span>
+                                <i data-lucide="gift" aria-hidden="true" class="w-5 h-5 text-red-700"></i>
+                                <span>Ver Preços de Natal</span>
                             </a>
                             <a href="#pedir"
                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#141a22] hover:bg-slate-800 text-white border border-slate-700 font-semibold text-sm sm:text-base px-7 py-4 rounded-2xl transition-all">
@@ -159,9 +269,9 @@
 
                     <!-- Coluna Direita: Player Vertical Oficial -->
                     <div id="video" class="lg:col-span-5 flex flex-col items-center">
-                        <div class="w-full max-w-[340px] bg-[#141a22] border border-sky-300/35 rounded-3xl overflow-hidden steel-glow">
+                        <div id="hero-player" class="w-full max-w-[340px] bg-[#141a22] border border-red-500/40 rounded-3xl overflow-hidden steel-glow">
                             <div class="px-4 py-3 bg-[#0d1117] border-b border-slate-800 flex items-center justify-between">
-                                <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">Demonstração • 20s</span>
+                                <span class="text-xs font-bold text-red-400 uppercase tracking-wider">🎄 Demonstração • 20s</span>
                                 <span class="text-xs font-semibold text-slate-400">BS Montion</span>
                             </div>
 
@@ -198,7 +308,7 @@
         <!-- ==================== O QUE PRODUZIMOS (TODOS OS SEGMENTOS) ==================== -->
         <section id="segmentos" aria-labelledby="titulo-segmentos" class="py-16 bg-[#11161d] border-y border-slate-800/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="reveal-header text-center max-w-2xl mx-auto mb-12">
                     <span class="text-sky-300 text-xs font-bold uppercase tracking-widest">Versatilidade Total</span>
                     <h2 id="titulo-segmentos" class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
                         Fazemos comerciais para qualquer área de atuação
@@ -208,9 +318,9 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="segment-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <!-- Card 1 -->
-                    <article class="bg-[#0d1117] border border-slate-800 p-6 rounded-2xl">
+                    <article class="segment-card interactive-card bg-[#0d1117] border border-slate-800 hover:border-sky-300/40 p-6 rounded-2xl">
                         <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-300/20 text-sky-300 flex items-center justify-center mb-4">
                             <i data-lucide="shopping-bag" class="w-6 h-6"></i>
                         </div>
@@ -221,7 +331,7 @@
                     </article>
 
                     <!-- Card 2 -->
-                    <article class="bg-[#0d1117] border border-slate-800 p-6 rounded-2xl">
+                    <article class="segment-card interactive-card bg-[#0d1117] border border-slate-800 hover:border-sky-300/40 p-6 rounded-2xl">
                         <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-300/20 text-sky-300 flex items-center justify-center mb-4">
                             <i data-lucide="utensils" class="w-6 h-6"></i>
                         </div>
@@ -232,7 +342,7 @@
                     </article>
 
                     <!-- Card 3 -->
-                    <article class="bg-[#0d1117] border border-slate-800 p-6 rounded-2xl">
+                    <article class="segment-card interactive-card bg-[#0d1117] border border-slate-800 hover:border-sky-300/40 p-6 rounded-2xl">
                         <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-300/20 text-sky-300 flex items-center justify-center mb-4">
                             <i data-lucide="briefcase" class="w-6 h-6"></i>
                         </div>
@@ -243,7 +353,7 @@
                     </article>
 
                     <!-- Card 4 -->
-                    <article class="bg-[#0d1117] border border-slate-800 p-6 rounded-2xl">
+                    <article class="segment-card interactive-card bg-[#0d1117] border border-slate-800 hover:border-sky-300/40 p-6 rounded-2xl">
                         <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-300/20 text-sky-300 flex items-center justify-center mb-4">
                             <i data-lucide="wrench" class="w-6 h-6"></i>
                         </div>
@@ -254,7 +364,7 @@
                     </article>
 
                     <!-- Card 5 -->
-                    <article class="bg-[#0d1117] border border-slate-800 p-6 rounded-2xl">
+                    <article class="segment-card interactive-card bg-[#0d1117] border border-slate-800 hover:border-sky-300/40 p-6 rounded-2xl">
                         <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-300/20 text-sky-300 flex items-center justify-center mb-4">
                             <i data-lucide="megaphone" class="w-6 h-6"></i>
                         </div>
@@ -265,7 +375,7 @@
                     </article>
 
                     <!-- Card 6 -->
-                    <article class="bg-[#0d1117] border border-sky-300/35 p-6 rounded-2xl">
+                    <article class="segment-card interactive-card bg-[#0d1117] border border-sky-300/35 hover:border-sky-300/70 p-6 rounded-2xl">
                         <div aria-hidden="true" class="w-11 h-11 rounded-xl metallic-btn text-slate-950 flex items-center justify-center mb-4">
                             <i data-lucide="sparkles" class="w-6 h-6"></i>
                         </div>
@@ -281,7 +391,7 @@
         <!-- ==================== TABELA DE PREÇOS: AVULSOS E PACOTES ==================== -->
         <section id="valor" aria-labelledby="titulo-investimento" class="py-20 lg:py-24">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-2xl mx-auto mb-14">
+                <div class="reveal-header text-center max-w-2xl mx-auto mb-14">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider">
                         Tabela Transparente
                     </span>
@@ -299,9 +409,9 @@
                         <i data-lucide="film" aria-hidden="true" class="w-4 h-4"></i>
                         <span>Vídeos Avulsos</span>
                     </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="pricing-grid grid grid-cols-1 md:grid-cols-3 gap-6">
                         <!-- 15 segundos -->
-                        <div class="bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between transition-colors">
+                        <div class="price-card interactive-card bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between">
                             <div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Vídeo Rápido</span>
                                 <h4 class="font-display font-extrabold text-xl text-white mt-1">15 Segundos</h4>
@@ -323,7 +433,7 @@
                         </div>
 
                         <!-- 20 segundos -->
-                        <div class="bg-[#141a22] border-2 border-sky-300/50 rounded-3xl p-6 flex flex-col justify-between steel-glow relative">
+                        <div class="price-card interactive-card bg-[#141a22] border-2 border-sky-300/50 rounded-3xl p-6 flex flex-col justify-between steel-glow relative">
                             <span class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-wider shadow">
                                 Mais Pedido
                             </span>
@@ -348,7 +458,7 @@
                         </div>
 
                         <!-- 30 segundos -->
-                        <div class="bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between transition-colors">
+                        <div class="price-card interactive-card bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between">
                             <div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Apresentação Completa</span>
                                 <h4 class="font-display font-extrabold text-xl text-white mt-1">30 Segundos</h4>
@@ -377,9 +487,9 @@
                         <i data-lucide="layers" aria-hidden="true" class="w-4 h-4"></i>
                         <span>Pacotes Promocionais</span>
                     </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="package-grid grid grid-cols-1 md:grid-cols-3 gap-6">
                         <!-- Pacote Quinzenal -->
-                        <div class="bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between transition-colors">
+                        <div class="package-card interactive-card bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between">
                             <div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Frequência Quinzenal</span>
                                 <h4 class="font-display font-extrabold text-xl text-white mt-1">Pacote Quinzenal</h4>
@@ -401,7 +511,7 @@
                         </div>
 
                         <!-- Pacote Mensal (4 vídeos) -->
-                        <div class="bg-[#141a22] border-2 border-sky-300/50 rounded-3xl p-6 flex flex-col justify-between steel-glow relative">
+                        <div class="package-card interactive-card bg-[#141a22] border-2 border-sky-300/50 rounded-3xl p-6 flex flex-col justify-between steel-glow relative">
                             <span class="absolute -top-3 right-6 px-3 py-1 rounded-full metallic-btn text-slate-950 text-[11px] font-extrabold uppercase tracking-wider shadow">
                                 Melhor Custo-Benefício
                             </span>
@@ -426,7 +536,7 @@
                         </div>
 
                         <!-- Plano Fidelidade -->
-                        <div class="bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between transition-colors">
+                        <div class="package-card interactive-card bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between">
                             <div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-red-400">Parceria Contínua</span>
                                 <h4 class="font-display font-extrabold text-xl text-white mt-1">Plano Fidelidade</h4>
@@ -450,7 +560,7 @@
                 </div>
 
                 <!-- FORMULÁRIO DE PEDIDO WHATSAPP COM ADEQUAÇÃO LGPD -->
-                <div id="pedir" class="max-w-3xl mx-auto bg-[#141a22] border border-slate-800 rounded-3xl p-7 sm:p-8">
+                <div id="pedir" class="form-reveal max-w-3xl mx-auto bg-[#141a22] border border-slate-800 rounded-3xl p-7 sm:p-8">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
                         <div>
                             <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
@@ -636,12 +746,257 @@
         </div>
     </div>
 
-    <!-- ==================== SCRIPT LIMPO E SEM RASTREAMENTO ==================== -->
+    <!-- ==================== SCRIPTS: ANIMAÇÕES GSAP + FUNCIONALIDADES ==================== -->
     <script>
         const WHATSAPP_PHONE = "5511966028735";
         const FORMATTED_PHONE = "(11) 96602-8735";
 
         lucide.createIcons();
+
+        // ===== NEVE ANIMADA LEVE EM CANVAS =====
+        let snowActive = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let snowAnimId = null;
+
+        (function initSnow() {
+            const canvas = document.getElementById("snow-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            let flakes = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const count = window.innerWidth < 640 ? 32 : 60;
+                flakes = Array.from({ length: count }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2.2 + 0.8,
+                    speedY: Math.random() * 0.8 + 0.35,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    opacity: Math.random() * 0.45 + 0.2
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if (!snowActive) return;
+                flakes.forEach((f) => {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(226, 232, 240, ${f.opacity})`;
+                    ctx.fill();
+                    f.y += f.speedY;
+                    f.x += f.speedX;
+                    if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
+                    if (f.x > canvas.width) f.x = 0;
+                    if (f.x < 0) f.x = canvas.width;
+                });
+                snowAnimId = requestAnimationFrame(draw);
+            }
+
+            window.addEventListener("resize", resize);
+            resize();
+            if (snowActive) draw();
+            else {
+                const lbl = document.getElementById("snow-toggle-label");
+                if (lbl) lbl.textContent = "Neve: OFF";
+            }
+
+            window.toggleSnow = function () {
+                snowActive = !snowActive;
+                const lbl = document.getElementById("snow-toggle-label");
+                if (lbl) lbl.textContent = snowActive ? "Neve: ON" : "Neve: OFF";
+                if (snowActive) {
+                    draw();
+                } else {
+                    if (snowAnimId) cancelAnimationFrame(snowAnimId);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            };
+        })();
+
+        let introTimeline = null;
+
+        // ===== FUNÇÃO PRINCIPAL DA ABERTURA DE IMPACTO + ENTRADA COREOGRAFADA (GSAP) =====
+        function runIntroAnimation() {
+            const overlay = document.getElementById("intro-overlay");
+            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            if (prefersReduced || typeof gsap === "undefined") {
+                if (overlay) overlay.style.display = "none";
+                return;
+            }
+
+            if (introTimeline) {
+                introTimeline.kill();
+            }
+
+            // Reseta estados iniciais para permitir replay limpo
+            gsap.set(overlay, { display: "flex", yPercent: 0 });
+            gsap.set("#intro-bar", { width: "0%" });
+
+            const safetyTimer = setTimeout(() => {
+                if (overlay) overlay.style.display = "none";
+            }, 3500);
+
+            introTimeline = gsap.timeline({
+                onComplete: () => {
+                    clearTimeout(safetyTimer);
+                    if (overlay) overlay.style.display = "none";
+                }
+            });
+
+            // 1. Abertura de impacto Natalina (Intro)
+            introTimeline
+                .fromTo("#intro-badge",
+                    { scale: 0.45, opacity: 0, rotation: -14 },
+                    { scale: 1, opacity: 1, rotation: 0, duration: 0.48, ease: "back.out(1.7)" }
+                )
+                .fromTo("#intro-title",
+                    { yPercent: 100, opacity: 0 },
+                    { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+                    "-=0.2"
+                )
+                .fromTo("#intro-sub",
+                    { opacity: 0, y: 8 },
+                    { opacity: 1, y: 0, duration: 0.3 },
+                    "-=0.2"
+                )
+                .to("#intro-bar", {
+                    width: "100%",
+                    duration: 0.6,
+                    ease: "power2.inOut"
+                }, "-=0.25")
+                .to("#intro-overlay", {
+                    yPercent: -100,
+                    duration: 0.65,
+                    ease: "power4.inOut"
+                })
+                // 2. Entrada coreografada do Hero
+                .fromTo("#site-header",
+                    { y: -36, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+                    "-=0.35"
+                )
+                .fromTo(".hero-badge",
+                    { scale: 0.85, opacity: 0, y: 12 },
+                    { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" },
+                    "-=0.25"
+                )
+                .fromTo(".hero-line",
+                    { yPercent: 110 },
+                    { yPercent: 0, duration: 0.65, stagger: 0.1, ease: "power4.out" },
+                    "-=0.3"
+                )
+                .fromTo(".hero-fade",
+                    { y: 22, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.55, stagger: 0.1, ease: "power3.out" },
+                    "-=0.45"
+                )
+                .fromTo(".hero-stat",
+                    { y: 24, opacity: 0, scale: 0.92 },
+                    { y: 0, opacity: 1, scale: 1, duration: 0.48, stagger: 0.09, ease: "back.out(1.5)" },
+                    "-=0.35"
+                )
+                .fromTo("#hero-player",
+                    { y: 40, scale: 0.92, opacity: 0 },
+                    { y: 0, scale: 1, opacity: 1, duration: 0.75, ease: "power3.out" },
+                    "-=0.55"
+                );
+
+            // Contador animado no R$ 50
+            document.querySelectorAll(".counter").forEach((el) => {
+                const target = Number(el.dataset.target);
+                const obj = { val: 0 };
+                gsap.to(obj, {
+                    val: target,
+                    duration: 1.1,
+                    delay: 1.2,
+                    ease: "power2.out",
+                    onUpdate: () => { el.textContent = Math.round(obj.val); }
+                });
+            });
+        }
+
+        function replayIntro() {
+            window.scrollTo({ top: 0, behavior: "instant" });
+            runIntroAnimation();
+        }
+
+        // ===== ANIMAÇÕES DE SCROLL (SCROLLTRIGGER) =====
+        (function initPageAnimations() {
+            runIntroAnimation();
+
+            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (prefersReduced || typeof gsap === "undefined") return;
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.utils.toArray(".reveal-header").forEach((header) => {
+                gsap.from(header, {
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.65,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: header,
+                        start: "top 86%",
+                        once: true
+                    }
+                });
+            });
+
+            gsap.from(".segment-card", {
+                y: 36,
+                opacity: 0,
+                duration: 0.6,
+                stagger: 0.08,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".segment-grid",
+                    start: "top 82%",
+                    once: true
+                }
+            });
+
+            gsap.from(".price-card", {
+                y: 40,
+                opacity: 0,
+                duration: 0.65,
+                stagger: 0.12,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".pricing-grid",
+                    start: "top 82%",
+                    once: true
+                }
+            });
+
+            gsap.from(".package-card", {
+                y: 40,
+                opacity: 0,
+                duration: 0.65,
+                stagger: 0.12,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".package-grid",
+                    start: "top 82%",
+                    once: true
+                }
+            });
+
+            gsap.from(".form-reveal", {
+                y: 36,
+                opacity: 0,
+                duration: 0.7,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".form-reveal",
+                    start: "top 85%",
+                    once: true
+                }
+            });
+        })();
 
         // Selecionar plano a partir dos cards de preço
         function selectPlan(planValue) {
@@ -653,14 +1008,20 @@
 
         // Gerenciamento de Consentimento de Cookies (LGPD)
         (function initCookieBanner() {
-            const consent = localStorage.getItem("bsmontion_lgpd_choice");
-            if (!consent) {
+            try {
+                const consent = localStorage.getItem("bsmontion_lgpd_choice");
+                if (!consent) {
+                    document.getElementById("cookie-banner").classList.remove("hidden");
+                }
+            } catch (e) {
                 document.getElementById("cookie-banner").classList.remove("hidden");
             }
         })();
 
         function handleCookieConsent(choice) {
-            localStorage.setItem("bsmontion_lgpd_choice", choice);
+            try {
+                localStorage.setItem("bsmontion_lgpd_choice", choice);
+            } catch (e) {}
             document.getElementById("cookie-banner").classList.add("hidden");
             showToast(choice === "accepted" ? "Preferência de privacidade salva." : "Cookies opcionais recusados.");
         }
@@ -692,7 +1053,7 @@
             window.open(url, "_blank", "noopener,noreferrer");
         });
 
-        // Copiar telefone
+        // Copiar telefone usando execCommand (compatível com iframes)
         function copyPhone() {
             const input = document.createElement("input");
             input.value = FORMATTED_PHONE;
@@ -722,7 +1083,7 @@
                     <h4 class="font-bold text-white pt-2">1. Princípio da Minimização (Dados Coletados)</h4>
                     <p>Este site <strong>não armazena</strong> dados pessoais em servidores próprios. No formulário de pedido, solicitamos apenas o mínimo estritamente necessário (opção desejada, seu nome/empresa, ramo de atuação e descrição do que deseja divulgar) para preencher automaticamente a mensagem de atendimento direto no seu WhatsApp.</p>
                     <h4 class="font-bold text-white pt-2">2. Cookies e Scripts de Terceiros</h4>
-                    <p>Não utilizamos Google Analytics, pixels de rastreamento ou cookies publicitários. Este site carrega recursos técnicos externos essenciais para seu funcionamento: hospedagem (Vercel), player de vídeo incorporado (Google Drive) e bibliotecas visuais (Tailwind CSS / Google Fonts / Lucide Icons), sujeitos às respectivas políticas dessas plataformas.</p>
+                    <p>Não utilizamos Google Analytics, pixels de rastreamento ou cookies publicitários. Este site carrega recursos técnicos externos essenciais para seu funcionamento: hospedagem (Vercel), player de vídeo incorporado (Google Drive) e bibliotecas visuais (Tailwind CSS / Google Fonts / Lucide Icons / GSAP), sujeitos às respectivas políticas dessas plataformas.</p>
                     <h4 class="font-bold text-white pt-2">3. Seus Direitos e Canal do Encarregado (DPO)</h4>
                     <p>Nos termos do art. 18 da LGPD, você pode solicitar a confirmação, correção, anonimização ou <strong>exclusão definitiva</strong> de qualquer dado ou material enviado durante o atendimento pelo WhatsApp <strong>(11) 96602-8735</strong> (Encarregado: Bryan Souza de Jesus).</p>
                 `
