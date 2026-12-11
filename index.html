@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BS Montion | Comerciais Audiovisuais de 20 Segundos para Todos os Negócios</title>
+    <title>BS Montion | Comerciais Audiovisuais Profissionais a partir de R$ 50</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fontes Google -->
@@ -26,66 +26,78 @@
     </script>
     <style>
         body {
-            background-color: #09090b;
-            color: #fafafa;
+            background-color: #0d1117;
+            color: #f1f5f9;
         }
-        .amber-glow {
-            box-shadow: 0 0 80px -20px rgba(245, 158, 11, 0.3);
+        .steel-glow {
+            box-shadow: 0 0 80px -20px rgba(125, 179, 208, 0.28);
+        }
+        .metallic-text {
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #7db3d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .metallic-btn {
+            background: linear-gradient(135deg, #e2e8f0 0%, #94b8cc 100%);
+        }
+        .metallic-btn:hover {
+            background: linear-gradient(135deg, #ffffff 0%, #b3d0e0 100%);
         }
         /* Foco visível claro para navegação por teclado (Acessibilidade WCAG) */
         a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-            outline: 3px solid #fbbf24;
+            outline: 3px solid #7db3d0;
             outline-offset: 2px;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-amber-400 selection:text-zinc-950">
+<body class="antialiased selection:bg-sky-300 selection:text-slate-950">
 
     <!-- Link de Acessibilidade para Navegação por Teclado -->
     <a href="#conteudo-principal"
-       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-amber-400 focus:text-zinc-950 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl focus:shadow-xl">
+       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-slate-200 focus:text-slate-950 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl focus:shadow-xl">
         Pular para o conteúdo principal
     </a>
 
     <!-- ==================== NOTIFICAÇÃO TOAST ==================== -->
     <div id="toast" role="status" aria-live="polite" class="fixed top-20 right-4 z-50 translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-zinc-900 border border-amber-400/60 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5">
-            <i data-lucide="check-circle-2" aria-hidden="true" class="w-5 h-5 text-amber-400"></i>
+        <div class="bg-[#141a22] border border-sky-300/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" aria-hidden="true" class="w-5 h-5 text-sky-300"></i>
             <span id="toast-text" class="text-sm font-medium">Copiado!</span>
         </div>
     </div>
 
     <!-- ==================== BARRA DE NAVEGAÇÃO ==================== -->
-    <header class="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-lg border-b border-zinc-800">
+    <header class="sticky top-0 z-40 bg-[#0d1117]/95 backdrop-blur-lg border-b border-slate-800/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
             <!-- Marca BS Montion -->
             <a href="#topo" aria-label="BS Montion - Voltar ao início" class="flex items-center gap-3 rounded-xl">
-                <div aria-hidden="true" class="w-10 h-10 rounded-xl bg-amber-400 text-zinc-950 font-display font-extrabold text-lg flex items-center justify-center shadow-lg shadow-amber-500/20">
+                <div aria-hidden="true" class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-slate-200 via-slate-300 to-[#6a9bb5] text-slate-950 font-display font-extrabold text-lg flex items-center justify-center shadow-lg shadow-sky-400/20 border border-white/40">
                     BS
+                    <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-red-600 border-2 border-[#0d1117]" title="Edição Especial"></span>
                 </div>
                 <div>
                     <span class="font-display font-extrabold text-lg tracking-tight text-white block leading-none">
-                        BS <span class="text-amber-400">MONTION</span>
+                        BS <span class="metallic-text">MONTION</span>
                     </span>
-                    <span class="text-[11px] uppercase tracking-widest text-zinc-300">Comerciais &amp; Locução</span>
+                    <span class="text-[11px] uppercase tracking-widest text-slate-400">Comerciais &amp; Locução</span>
                 </div>
             </a>
 
             <!-- Menu Desktop -->
-            <nav aria-label="Menu principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-200">
-                <a href="#video" class="hover:text-amber-400 transition-colors py-1">Vídeo Exemplo</a>
-                <a href="#segmentos" class="hover:text-amber-400 transition-colors py-1">O Que Produzimos</a>
-                <a href="#valor" class="hover:text-amber-400 transition-colors py-1">Valor (R$ 150)</a>
-                <a href="#pedir" class="hover:text-amber-400 transition-colors py-1">Fazer Pedido</a>
+            <nav aria-label="Menu principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#video" class="hover:text-sky-300 transition-colors py-1">Vídeo Exemplo</a>
+                <a href="#segmentos" class="hover:text-sky-300 transition-colors py-1">O Que Produzimos</a>
+                <a href="#valor" class="hover:text-sky-300 transition-colors py-1">Preços &amp; Pacotes</a>
+                <a href="#pedir" class="hover:text-sky-300 transition-colors py-1">Fazer Pedido</a>
             </nav>
 
             <!-- Botão WhatsApp Header -->
-            <a href="https://wa.me/5511966028735?text=Ol%C3%A1%2C%20BS%20Montion!%20Gostaria%20de%20encomendar%20um%20v%C3%ADdeo%20comercial%20de%2020%20segundos%20por%20R%24%20150."
+            <a href="https://wa.me/5511966028735?text=Ol%C3%A1%2C%20BS%20Montion!%20Vi%20a%20tabela%20de%20pre%C3%A7os%20no%20site%20e%20gostaria%20de%20encomendar%20um%20v%C3%ADdeo%20comercial."
                target="_blank" rel="noopener noreferrer"
-               aria-label="Solicitar vídeo comercial no WhatsApp por R$ 150 (abre em nova aba)"
-               class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl transition-all shadow-lg shadow-amber-500/20">
+               aria-label="Solicitar vídeo comercial no WhatsApp (abre em nova aba)"
+               class="inline-flex items-center gap-2 metallic-btn text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl transition-all shadow-lg shadow-sky-400/15">
                 <i data-lucide="message-circle" aria-hidden="true" class="w-4 h-4"></i>
-                <span>Pedir Vídeo (R$ 150)</span>
+                <span>Pedir Vídeo</span>
             </a>
         </div>
     </header>
@@ -95,86 +107,84 @@
 
         <!-- ==================== SEÇÃO PRINCIPAL + VÍDEO EM DESTAQUE ==================== -->
         <section id="topo" aria-labelledby="titulo-principal" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
-            <div aria-hidden="true" class="absolute top-10 left-1/2 -translate-x-1/2 w-[520px] h-[320px] bg-amber-500/15 blur-[140px] rounded-full pointer-events-none"></div>
+            <div aria-hidden="true" class="absolute top-10 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-sky-400/12 blur-[140px] rounded-full pointer-events-none"></div>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     
                     <!-- Coluna Esquerda: Texto e Chamada -->
                     <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 text-amber-400 text-xs font-semibold">
-                            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                            <span>Vídeos de 20 Segundos • Para Qualquer Negócio</span>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141a22] border border-slate-700/80 text-slate-200 text-xs font-semibold">
+                            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-red-500"></span>
+                            <span>Vídeos de 15s, 20s e 30s • Avulsos e Pacotes</span>
                         </div>
 
                         <h1 id="titulo-principal" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-white leading-[1.14] tracking-tight">
-                            Comerciais de <span class="text-amber-400">20 segundos</span> com edição profissional para qualquer produto ou serviço.
+                            Comerciais com <span class="metallic-text">edição profissional</span> e locução para destacar o seu negócio.
                         </h1>
 
-                        <p class="text-zinc-200 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                            Produzimos vídeos promocionais dinâmicos com edição audiovisual e locução comercial para <strong class="text-white">lojas físicas, prestadores de serviços, marcas, alimentos, eletrônicos, estética, eventos e qualquer segmento</strong> pelo valor único de <strong class="text-amber-400">R$ 150 por vídeo</strong>.
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Produzimos vídeos promocionais dinâmicos com edição audiovisual e locução comercial para <strong class="text-white">lojas físicas, prestadores de serviços, marcas, alimentos, eletrônicos, estética, eventos e qualquer segmento</strong> a partir de <strong class="text-sky-300">R$ 50 por vídeo</strong>.
                         </p>
 
                         <!-- Especificações do Serviço -->
                         <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg mx-auto lg:mx-0">
-                            <div class="bg-zinc-900 border border-zinc-700 p-3.5 rounded-2xl text-center">
-                                <p class="font-display font-extrabold text-xl sm:text-2xl text-amber-400">R$ 150</p>
-                                <p class="text-xs text-zinc-300 mt-0.5">Valor Único</p>
+                            <div class="bg-[#141a22] border border-slate-800 p-3.5 rounded-2xl text-center">
+                                <p class="font-display font-extrabold text-xl sm:text-2xl text-sky-300">R$ 50</p>
+                                <p class="text-xs text-slate-400 mt-0.5">A partir de</p>
                             </div>
-                            <div class="bg-zinc-900 border border-zinc-700 p-3.5 rounded-2xl text-center">
-                                <p class="font-display font-extrabold text-xl sm:text-2xl text-white">20 seg</p>
-                                <p class="text-xs text-zinc-300 mt-0.5">Duração Padrão</p>
+                            <div class="bg-[#141a22] border border-slate-800 p-3.5 rounded-2xl text-center">
+                                <p class="font-display font-extrabold text-xl sm:text-2xl text-white">15s–30s</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Durações</p>
                             </div>
-                            <div class="bg-zinc-900 border border-zinc-700 p-3.5 rounded-2xl text-center">
-                                <p class="font-display font-extrabold text-xl sm:text-2xl text-white">100%</p>
-                                <p class="text-xs text-zinc-300 mt-0.5">Todos os Nichos</p>
+                            <div class="bg-[#141a22] border border-slate-800 p-3.5 rounded-2xl text-center">
+                                <p class="font-display font-extrabold text-xl sm:text-2xl text-white">Pacotes</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Com Desconto</p>
                             </div>
                         </div>
 
                         <!-- Botões CTA -->
                         <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-                            <a href="https://wa.me/5511966028735?text=Ol%C3%A1%2C%20BS%20Montion!%20Vi%20o%20site%20e%20gostaria%20de%20encomendar%20um%20v%C3%ADdeo%20comercial%20de%2020%20segundos%20(R%24%20150)."
-                               target="_blank" rel="noopener noreferrer"
-                               aria-label="Encomendar vídeo agora pelo WhatsApp (abre em nova aba)"
-                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl shadow-amber-500/20 transition-all">
-                                <i data-lucide="message-circle" aria-hidden="true" class="w-5 h-5"></i>
-                                <span>Encomendar Vídeo Agora</span>
+                            <a href="#valor"
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 metallic-btn text-slate-950 font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl shadow-sky-400/15 transition-all">
+                                <i data-lucide="tag" aria-hidden="true" class="w-5 h-5"></i>
+                                <span>Ver Preços e Pacotes</span>
                             </a>
                             <a href="#pedir"
-                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 font-semibold text-sm sm:text-base px-7 py-4 rounded-2xl transition-all">
-                                <span>Preencher Pedido Online</span>
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#141a22] hover:bg-slate-800 text-white border border-slate-700 font-semibold text-sm sm:text-base px-7 py-4 rounded-2xl transition-all">
+                                <span>Fazer Pedido Online</span>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Coluna Direita: Player Vertical Oficial (20 Segundos) -->
+                    <!-- Coluna Direita: Player Vertical Oficial -->
                     <div id="video" class="lg:col-span-5 flex flex-col items-center">
-                        <div class="w-full max-w-[340px] bg-zinc-900 border border-amber-400/50 rounded-3xl overflow-hidden amber-glow">
-                            <div class="px-4 py-3 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between">
-                                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Demonstração • 20s</span>
-                                <span class="text-xs font-semibold text-zinc-300">Todos os Segmentos</span>
+                        <div class="w-full max-w-[340px] bg-[#141a22] border border-sky-300/35 rounded-3xl overflow-hidden steel-glow">
+                            <div class="px-4 py-3 bg-[#0d1117] border-b border-slate-800 flex items-center justify-between">
+                                <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">Demonstração • 20s</span>
+                                <span class="text-xs font-semibold text-slate-400">BS Montion</span>
                             </div>
 
                             <!-- Iframe Oficial do Google Drive -->
                             <div class="relative aspect-[9/16] w-full bg-black">
                                 <iframe
                                     src="https://drive.google.com/file/d/1kJpHnTEqra-sME24SLqClgED2LpRGBje/preview"
-                                    title="Vídeo demonstrativo de comercial de 20 segundos produzido pela BS Montion"
+                                    title="Vídeo demonstrativo de comercial produzido pela BS Montion"
                                     class="w-full h-full border-0"
                                     allow="autoplay; fullscreen"
                                     allowfullscreen>
                                 </iframe>
                             </div>
 
-                            <div class="p-4 bg-zinc-950 border-t border-zinc-800 flex items-center justify-between gap-2">
+                            <div class="p-4 bg-[#0d1117] border-t border-slate-800 flex items-center justify-between gap-2">
                                 <div>
                                     <p class="text-xs font-bold text-white">Amostra Oficial BS Montion</p>
-                                    <p class="text-xs text-zinc-300">Duração: 20 segundos • R$ 150</p>
+                                    <p class="text-xs text-slate-400">Formato 9:16 • Com locução</p>
                                 </div>
                                 <a href="https://drive.google.com/file/d/1kJpHnTEqra-sME24SLqClgED2LpRGBje/view?usp=sharing"
                                    target="_blank" rel="noopener noreferrer"
                                    aria-label="Abrir vídeo demonstrativo em nova aba"
-                                   class="p-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-400 transition-colors">
+                                   class="p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 transition-colors">
                                     <i data-lucide="external-link" aria-hidden="true" class="w-4 h-4"></i>
                                 </a>
                             </div>
@@ -186,81 +196,81 @@
         </section>
 
         <!-- ==================== O QUE PRODUZIMOS (TODOS OS SEGMENTOS) ==================== -->
-        <section id="segmentos" aria-labelledby="titulo-segmentos" class="py-16 bg-zinc-900/60 border-y border-zinc-800">
+        <section id="segmentos" aria-labelledby="titulo-segmentos" class="py-16 bg-[#11161d] border-y border-slate-800/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Versatilidade Total</span>
+                    <span class="text-sky-300 text-xs font-bold uppercase tracking-widest">Versatilidade Total</span>
                     <h2 id="titulo-segmentos" class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
                         Fazemos comerciais para qualquer área de atuação
                     </h2>
-                    <p class="text-zinc-300 text-sm mt-2">
+                    <p class="text-slate-400 text-sm mt-2">
                         Independentemente do ramo da sua empresa, adaptamos o roteiro, o visual e o tom da locução para o seu público.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Card 1: Produtos e Varejo em Geral -->
-                    <article class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl">
-                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-4">
+                    <!-- Card 1 -->
+                    <article class="bg-[#0d1117] border border-slate-800 p-6 rounded-2xl">
+                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-300/20 text-sky-300 flex items-center justify-center mb-4">
                             <i data-lucide="shopping-bag" class="w-6 h-6"></i>
                         </div>
                         <h3 class="font-display font-bold text-lg text-white">Produtos &amp; Lojas em Geral</h3>
-                        <p class="text-zinc-300 text-sm mt-2 leading-relaxed">
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
                             Perfumes, roupas, calçados, celulares, eletrônicos, relógios, cosméticos, móveis e qualquer item físico ou digital.
                         </p>
                     </article>
 
-                    <!-- Card 2: Alimentos e Gastronomia -->
-                    <article class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl">
-                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-4">
+                    <!-- Card 2 -->
+                    <article class="bg-[#0d1117] border border-slate-800 p-6 rounded-2xl">
+                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-300/20 text-sky-300 flex items-center justify-center mb-4">
                             <i data-lucide="utensils" class="w-6 h-6"></i>
                         </div>
                         <h3 class="font-display font-bold text-lg text-white">Alimentos &amp; Delivery</h3>
-                        <p class="text-zinc-300 text-sm mt-2 leading-relaxed">
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
                             Hamburguerias, pizzarias, docerias, restaurantes, açaí, bebidas e combos promocionais com cortes dinâmicos e locução.
                         </p>
                     </article>
 
-                    <!-- Card 3: Prestadores de Serviços -->
-                    <article class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl">
-                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-4">
+                    <!-- Card 3 -->
+                    <article class="bg-[#0d1117] border border-slate-800 p-6 rounded-2xl">
+                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-300/20 text-sky-300 flex items-center justify-center mb-4">
                             <i data-lucide="briefcase" class="w-6 h-6"></i>
                         </div>
                         <h3 class="font-display font-bold text-lg text-white">Serviços &amp; Profissionais</h3>
-                        <p class="text-zinc-300 text-sm mt-2 leading-relaxed">
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
                             Clínicas, estética, barbearias, oficinas, assistência técnica, imobiliárias, advocacia, academias e consultorias.
                         </p>
                     </article>
 
-                    <!-- Card 4: Equipamentos e Ferramentas -->
-                    <article class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl">
-                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-4">
+                    <!-- Card 4 -->
+                    <article class="bg-[#0d1117] border border-slate-800 p-6 rounded-2xl">
+                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-300/20 text-sky-300 flex items-center justify-center mb-4">
                             <i data-lucide="wrench" class="w-6 h-6"></i>
                         </div>
                         <h3 class="font-display font-bold text-lg text-white">Equipamentos &amp; Indústria</h3>
-                        <p class="text-zinc-300 text-sm mt-2 leading-relaxed">
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
                             Ferramentas, máquinas, autopeças, materiais de construção e soluções técnicas apresentados com clareza visual.
                         </p>
                     </article>
 
-                    <!-- Card 5: Eventos, Cursos e Ofertas -->
-                    <article class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl">
-                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-4">
+                    <!-- Card 5 -->
+                    <article class="bg-[#0d1117] border border-slate-800 p-6 rounded-2xl">
+                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-300/20 text-sky-300 flex items-center justify-center mb-4">
                             <i data-lucide="megaphone" class="w-6 h-6"></i>
                         </div>
                         <h3 class="font-display font-bold text-lg text-white">Eventos, Cursos &amp; Promoções</h3>
-                        <p class="text-zinc-300 text-sm mt-2 leading-relaxed">
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
                             Inaugurações, queimas de estoque, datas comemorativas, eventos locais, infoprodutos e lançamentos.
                         </p>
                     </article>
 
-                    <!-- Card 6: Projeto Sob Medida -->
-                    <article class="bg-zinc-950 border border-amber-400/40 p-6 rounded-2xl">
-                        <div aria-hidden="true" class="w-11 h-11 rounded-xl bg-amber-400 text-zinc-950 flex items-center justify-center mb-4">
+                    <!-- Card 6 -->
+                    <article class="bg-[#0d1117] border border-sky-300/35 p-6 rounded-2xl">
+                        <div aria-hidden="true" class="w-11 h-11 rounded-xl metallic-btn text-slate-950 flex items-center justify-center mb-4">
                             <i data-lucide="sparkles" class="w-6 h-6"></i>
                         </div>
                         <h3 class="font-display font-bold text-lg text-white">Qualquer Outro Segmento</h3>
-                        <p class="text-zinc-300 text-sm mt-2 leading-relaxed">
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
                             Seu ramo não está listado acima? Sem problema! Criamos o comercial personalizado para qualquer ideia ou negócio.
                         </p>
                     </article>
@@ -268,172 +278,310 @@
             </div>
         </section>
 
-        <!-- ==================== VALOR ÚNICO (R$ 150) + FORMULÁRIO DE PEDIDO ==================== -->
+        <!-- ==================== TABELA DE PREÇOS: AVULSOS E PACOTES ==================== -->
         <section id="valor" aria-labelledby="titulo-investimento" class="py-20 lg:py-24">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                    
-                    <!-- Card de Preço R$ 150 -->
-                    <div class="lg:col-span-5 bg-zinc-900 border-2 border-amber-400/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between amber-glow">
-                        <div>
-                            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 text-amber-400 text-xs font-bold uppercase tracking-wider">
-                                Tabela Transparente
-                            </span>
-                            <h2 id="titulo-investimento" class="sr-only">Investimento e Escopo do Serviço</h2>
-                            <div class="mt-5 flex items-baseline gap-2 pb-6 border-b border-zinc-800">
-                                <span class="text-zinc-300 text-lg font-semibold">R$</span>
-                                <span class="font-display font-extrabold text-5xl sm:text-6xl text-white">150</span>
-                                <span class="text-amber-400 font-semibold text-sm">/ vídeo de 20s</span>
-                            </div>
-
-                            <ul class="mt-6 space-y-3.5 text-sm text-zinc-200">
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-                                    <span>Comercial audiovisual com <strong>20 segundos</strong> de duração</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-                                    <span><strong>Locução comercial</strong> personalizada para o seu ramo</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-                                    <span>Edição visual, animações e trilha sonora licenciada</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-                                    <span>Arquivo digital em formato vertical <strong>9:16 (Full HD)</strong></span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-                                    <span>Direito a <strong>até 2 ajustes simples</strong> de texto ou ritmo antes da entrega final</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="mt-8 pt-5 border-t border-zinc-800 flex items-center justify-between gap-2">
-                            <div>
-                                <p class="text-xs uppercase tracking-wider text-zinc-300">Atendimento WhatsApp</p>
-                                <p class="text-sm font-bold text-white">(11) 96602-8735</p>
-                            </div>
-                            <button type="button" onclick="copyPhone()" aria-label="Copiar número de telefone (11) 96602-8735"
-                                    class="inline-flex items-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-amber-400 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-zinc-700 transition-colors cursor-pointer">
-                                <i data-lucide="copy" aria-hidden="true" class="w-3.5 h-3.5"></i>
-                                <span>Copiar Número</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Formulário de Pedido WhatsApp com Adequação LGPD -->
-                    <div id="pedir" class="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-3xl p-7 sm:p-8">
-                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
-                            Solicite seu vídeo de 20 segundos
-                        </h2>
-                        <p class="text-zinc-300 text-sm mt-1.5 mb-6">
-                            Coletamos apenas os dados mínimos necessários para montar seu atendimento direto no WhatsApp. Nenhum dado fica armazenado neste site.
-                        </p>
-
-                        <form id="order-form" class="space-y-4">
-                            <div>
-                                <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-200 mb-1.5">
-                                    Seu Nome ou Nome da Empresa <span class="text-amber-400" aria-hidden="true">*</span>
-                                </label>
-                                <input type="text" id="client-name" name="client-name" required autocomplete="name"
-                                       placeholder="Ex: João - Loja / Clínica / Empresa"
-                                       class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3.5 text-sm text-white placeholder-zinc-400">
-                            </div>
-
-                            <div>
-                                <label for="store-segment" class="block text-xs font-bold uppercase tracking-wider text-zinc-200 mb-1.5">
-                                    Qual é o seu ramo de atuação? <span class="text-amber-400" aria-hidden="true">*</span>
-                                </label>
-                                <input type="text" id="store-segment" name="store-segment" required
-                                       placeholder="Ex: Perfumaria, Lanchonete, Oficina, Clínica, Loja de Roupas, Serviços..."
-                                       class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3.5 text-sm text-white placeholder-zinc-400">
-                            </div>
-
-                            <div>
-                                <label for="product-info" class="block text-xs font-bold uppercase tracking-wider text-zinc-200 mb-1.5">
-                                    O que você deseja divulgar no vídeo? <span class="text-amber-400" aria-hidden="true">*</span>
-                                </label>
-                                <textarea id="product-info" name="product-info" rows="3" required
-                                          placeholder="Ex: Vídeo de 20s divulgando meu produto, promoção, serviço ou empresa..."
-                                          class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-400"></textarea>
-                            </div>
-
-                            <!-- Consentimento Explícito LGPD -->
-                            <div class="pt-1">
-                                <label for="lgpd-consent" class="flex items-start gap-3 cursor-pointer text-xs text-zinc-200 leading-relaxed">
-                                    <input type="checkbox" id="lgpd-consent" name="lgpd-consent" required
-                                           class="mt-0.5 w-4 h-4 rounded border-zinc-600 bg-zinc-950 text-amber-400 accent-amber-400 cursor-pointer shrink-0">
-                                    <span>
-                                        Li e concordo com a
-                                        <button type="button" onclick="openLegalModal('privacidade')" class="text-amber-400 underline hover:text-amber-300 font-semibold cursor-pointer">
-                                            Política de Privacidade (LGPD)
-                                        </button>,
-                                        os
-                                        <button type="button" onclick="openLegalModal('termos')" class="text-amber-400 underline hover:text-amber-300 font-semibold cursor-pointer">
-                                            Termos de Uso
-                                        </button>
-                                        e a
-                                        <button type="button" onclick="openLegalModal('reembolso')" class="text-amber-400 underline hover:text-amber-300 font-semibold cursor-pointer">
-                                            Política de Reembolso
-                                        </button>,
-                                        autorizando o envio destas informações para atendimento via WhatsApp.
-                                    </span>
-                                </label>
-                            </div>
-
-                            <button type="submit"
-                                    class="w-full bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-sm sm:text-base py-4 px-6 rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
-                                <i data-lucide="send" aria-hidden="true" class="w-5 h-5"></i>
-                                <span>Continuar Pedido no WhatsApp (R$ 150)</span>
-                            </button>
-                        </form>
-                    </div>
-
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider">
+                        Tabela Transparente
+                    </span>
+                    <h2 id="titulo-investimento" class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-3">
+                        Escolha seu vídeo avulso ou pacote
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2">
+                        Todos incluem edição dinâmica em 9:16 (Full HD), trilha sonora, locução comercial e até 2 ajustes simples.
+                    </p>
                 </div>
+
+                <!-- VÍDEOS AVULSOS -->
+                <div class="mb-12">
+                    <h3 class="font-display font-bold text-sm uppercase tracking-widest text-sky-300 mb-5 flex items-center gap-2">
+                        <i data-lucide="film" aria-hidden="true" class="w-4 h-4"></i>
+                        <span>Vídeos Avulsos</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- 15 segundos -->
+                        <div class="bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between transition-colors">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Vídeo Rápido</span>
+                                <h4 class="font-display font-extrabold text-xl text-white mt-1">15 Segundos</h4>
+                                <div class="mt-4 flex items-baseline gap-1.5 pb-5 border-b border-slate-800">
+                                    <span class="text-slate-400 text-base font-semibold">R$</span>
+                                    <span class="font-display font-extrabold text-4xl text-white">50</span>
+                                    <span class="text-slate-400 text-xs">/ vídeo</span>
+                                </div>
+                                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Ideal para Stories e anúncios diretos</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Locução + edição + trilha</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Formato vertical 9:16 Full HD</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectPlan('Vídeo Avulso 15 segundos — R$ 50,00')"
+                                    class="mt-6 w-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl border border-slate-700 transition-colors cursor-pointer">
+                                Escolher 15s (R$ 50)
+                            </button>
+                        </div>
+
+                        <!-- 20 segundos -->
+                        <div class="bg-[#141a22] border-2 border-sky-300/50 rounded-3xl p-6 flex flex-col justify-between steel-glow relative">
+                            <span class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-wider shadow">
+                                Mais Pedido
+                            </span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Equilíbrio Ideal</span>
+                                <h4 class="font-display font-extrabold text-xl text-white mt-1">20 Segundos</h4>
+                                <div class="mt-4 flex items-baseline gap-1.5 pb-5 border-b border-slate-800">
+                                    <span class="text-slate-400 text-base font-semibold">R$</span>
+                                    <span class="font-display font-extrabold text-4xl text-white">80</span>
+                                    <span class="text-slate-400 text-xs">/ vídeo</span>
+                                </div>
+                                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Perfeito para Reels, TikTok e Ads</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Locução + edição + trilha</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Até 2 ajustes simples inclusos</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectPlan('Vídeo Avulso 20 segundos — R$ 80,00')"
+                                    class="mt-6 w-full metallic-btn text-slate-950 font-extrabold text-sm py-3.5 px-4 rounded-xl transition-all cursor-pointer">
+                                Escolher 20s (R$ 80)
+                            </button>
+                        </div>
+
+                        <!-- 30 segundos -->
+                        <div class="bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between transition-colors">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Apresentação Completa</span>
+                                <h4 class="font-display font-extrabold text-xl text-white mt-1">30 Segundos</h4>
+                                <div class="mt-4 flex items-baseline gap-1.5 pb-5 border-b border-slate-800">
+                                    <span class="text-slate-400 text-base font-semibold">R$</span>
+                                    <span class="font-display font-extrabold text-4xl text-white">100</span>
+                                    <span class="text-slate-400 text-xs">/ vídeo</span>
+                                </div>
+                                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Mais tempo para ofertas e detalhes</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Locução + edição + trilha</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Até 2 ajustes simples inclusos</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectPlan('Vídeo Avulso 30 segundos — R$ 100,00')"
+                                    class="mt-6 w-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl border border-slate-700 transition-colors cursor-pointer">
+                                Escolher 30s (R$ 100)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PACOTES -->
+                <div class="mb-16">
+                    <h3 class="font-display font-bold text-sm uppercase tracking-widest text-sky-300 mb-5 flex items-center gap-2">
+                        <i data-lucide="layers" aria-hidden="true" class="w-4 h-4"></i>
+                        <span>Pacotes Promocionais</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Pacote Quinzenal -->
+                        <div class="bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between transition-colors">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Frequência Quinzenal</span>
+                                <h4 class="font-display font-extrabold text-xl text-white mt-1">Pacote Quinzenal</h4>
+                                <div class="mt-4 flex items-baseline gap-1.5 pb-5 border-b border-slate-800">
+                                    <span class="text-slate-400 text-base font-semibold">R$</span>
+                                    <span class="font-display font-extrabold text-4xl text-white">150</span>
+                                    <span class="text-slate-400 text-xs">/ quinzena</span>
+                                </div>
+                                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Ideal para manter ofertas ativas</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Edição profissional + locução</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Prioridade na fila de produção</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectPlan('Pacote Quinzenal — R$ 150,00')"
+                                    class="mt-6 w-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl border border-slate-700 transition-colors cursor-pointer">
+                                Escolher Quinzenal (R$ 150)
+                            </button>
+                        </div>
+
+                        <!-- Pacote Mensal (4 vídeos) -->
+                        <div class="bg-[#141a22] border-2 border-sky-300/50 rounded-3xl p-6 flex flex-col justify-between steel-glow relative">
+                            <span class="absolute -top-3 right-6 px-3 py-1 rounded-full metallic-btn text-slate-950 text-[11px] font-extrabold uppercase tracking-wider shadow">
+                                Melhor Custo-Benefício
+                            </span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-sky-300">4 Vídeos no Mês</span>
+                                <h4 class="font-display font-extrabold text-xl text-white mt-1">Pacote Mensal</h4>
+                                <div class="mt-4 flex items-baseline gap-1.5 pb-5 border-b border-slate-800">
+                                    <span class="text-slate-400 text-base font-semibold">R$</span>
+                                    <span class="font-display font-extrabold text-4xl text-white">280</span>
+                                    <span class="text-slate-400 text-xs">/ 4 vídeos</span>
+                                </div>
+                                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> <strong>4 vídeos comerciais</strong> por mês</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> 1 vídeo novo toda semana</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Locução, edição e ajustes inclusos</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectPlan('Pacote Mensal (4 vídeos) — R$ 280,00')"
+                                    class="mt-6 w-full metallic-btn text-slate-950 font-extrabold text-sm py-3.5 px-4 rounded-xl transition-all cursor-pointer">
+                                Escolher Mensal (R$ 280)
+                            </button>
+                        </div>
+
+                        <!-- Plano Fidelidade -->
+                        <div class="bg-[#141a22] border border-slate-800 hover:border-sky-300/40 rounded-3xl p-6 flex flex-col justify-between transition-colors">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-red-400">Parceria Contínua</span>
+                                <h4 class="font-display font-extrabold text-xl text-white mt-1">Plano Fidelidade</h4>
+                                <div class="mt-4 flex items-baseline gap-1.5 pb-5 border-b border-slate-800">
+                                    <span class="text-slate-400 text-base font-semibold">R$</span>
+                                    <span class="font-display font-extrabold text-4xl text-white">520</span>
+                                    <span class="text-slate-400 text-xs">/ plano</span>
+                                </div>
+                                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Máxima economia para quem anuncia sempre</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Atendimento e entrega prioritários</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-300 shrink-0"></i> Identidade visual consistente nos vídeos</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectPlan('Plano Fidelidade — R$ 520,00')"
+                                    class="mt-6 w-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl border border-slate-700 transition-colors cursor-pointer">
+                                Escolher Fidelidade (R$ 520)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORMULÁRIO DE PEDIDO WHATSAPP COM ADEQUAÇÃO LGPD -->
+                <div id="pedir" class="max-w-3xl mx-auto bg-[#141a22] border border-slate-800 rounded-3xl p-7 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
+                        <div>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                                Solicite seu comercial
+                            </h2>
+                            <p class="text-slate-400 text-sm mt-1">
+                                Nenhum dado fica armazenado neste site — o formulário monta sua mensagem direto no WhatsApp.
+                            </p>
+                        </div>
+                        <button type="button" onclick="copyPhone()" aria-label="Copiar número de telefone (11) 96602-8735"
+                                class="shrink-0 inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-slate-700 transition-colors cursor-pointer">
+                            <i data-lucide="copy" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                            <span>(11) 96602-8735</span>
+                        </button>
+                    </div>
+
+                    <form id="order-form" class="space-y-4">
+                        <div>
+                            <label for="plan-select" class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">
+                                Opção Desejada <span class="text-sky-300" aria-hidden="true">*</span>
+                            </label>
+                            <select id="plan-select" name="plan-select" required
+                                    class="w-full bg-[#0d1117] border border-slate-700 focus:border-sky-300 rounded-xl px-4 py-3.5 text-sm text-white">
+                                <option value="Vídeo Avulso 15 segundos — R$ 50,00">Vídeo Avulso 15 segundos — R$ 50,00</option>
+                                <option value="Vídeo Avulso 20 segundos — R$ 80,00" selected>Vídeo Avulso 20 segundos — R$ 80,00</option>
+                                <option value="Vídeo Avulso 30 segundos — R$ 100,00">Vídeo Avulso 30 segundos — R$ 100,00</option>
+                                <option value="Pacote Quinzenal — R$ 150,00">Pacote Quinzenal — R$ 150,00</option>
+                                <option value="Pacote Mensal (4 vídeos) — R$ 280,00">Pacote Mensal (4 vídeos) — R$ 280,00</option>
+                                <option value="Plano Fidelidade — R$ 520,00">Plano Fidelidade — R$ 520,00</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">
+                                Seu Nome ou Nome da Empresa <span class="text-sky-300" aria-hidden="true">*</span>
+                            </label>
+                            <input type="text" id="client-name" name="client-name" required autocomplete="name"
+                                   placeholder="Ex: João - Loja / Clínica / Empresa"
+                                   class="w-full bg-[#0d1117] border border-slate-700 focus:border-sky-300 rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500">
+                        </div>
+
+                        <div>
+                            <label for="store-segment" class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">
+                                Qual é o seu ramo de atuação? <span class="text-sky-300" aria-hidden="true">*</span>
+                            </label>
+                            <input type="text" id="store-segment" name="store-segment" required
+                                   placeholder="Ex: Perfumaria, Lanchonete, Oficina, Clínica, Loja de Roupas, Serviços..."
+                                   class="w-full bg-[#0d1117] border border-slate-700 focus:border-sky-300 rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500">
+                        </div>
+
+                        <div>
+                            <label for="product-info" class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">
+                                O que você deseja divulgar no vídeo? <span class="text-sky-300" aria-hidden="true">*</span>
+                            </label>
+                            <textarea id="product-info" name="product-info" rows="3" required
+                                      placeholder="Ex: Divulgar meu produto, promoção, serviço ou empresa..."
+                                      class="w-full bg-[#0d1117] border border-slate-700 focus:border-sky-300 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500"></textarea>
+                        </div>
+
+                        <!-- Consentimento Explícito LGPD -->
+                        <div class="pt-1">
+                            <label for="lgpd-consent" class="flex items-start gap-3 cursor-pointer text-xs text-slate-300 leading-relaxed">
+                                <input type="checkbox" id="lgpd-consent" name="lgpd-consent" required
+                                       class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-[#0d1117] text-sky-300 accent-sky-300 cursor-pointer shrink-0">
+                                <span>
+                                    Li e concordo com a
+                                    <button type="button" onclick="openLegalModal('privacidade')" class="text-sky-300 underline hover:text-sky-200 font-semibold cursor-pointer">
+                                        Política de Privacidade (LGPD)
+                                    </button>,
+                                    os
+                                    <button type="button" onclick="openLegalModal('termos')" class="text-sky-300 underline hover:text-sky-200 font-semibold cursor-pointer">
+                                        Termos de Uso
+                                    </button>
+                                    e a
+                                    <button type="button" onclick="openLegalModal('reembolso')" class="text-sky-300 underline hover:text-sky-200 font-semibold cursor-pointer">
+                                        Política de Reembolso
+                                    </button>,
+                                    autorizando o envio destas informações para atendimento via WhatsApp.
+                                </span>
+                            </label>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm sm:text-base py-4 px-6 rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                            <i data-lucide="send" aria-hidden="true" class="w-5 h-5"></i>
+                            <span>Continuar Pedido no WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+
             </div>
         </section>
 
     </main>
 
     <!-- ==================== RODAPÉ COM DADOS LEGAIS E POLÍTICAS ==================== -->
-    <footer class="border-t border-zinc-800 py-10 bg-zinc-950">
+    <footer class="border-t border-slate-800/80 py-10 bg-[#0a0d12]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
             
-            <!-- Links das Políticas Obrigatórias -->
-            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-zinc-800">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
                 <div>
                     <p class="font-display font-bold text-base text-white">BS Montion — Produção Audiovisual</p>
-                    <p class="text-xs text-zinc-300 mt-1">
+                    <p class="text-xs text-slate-400 mt-1">
                         Responsável Legal: Bryan Souza de Jesus • CPF: 538.439.688-10
                     </p>
-                    <p class="text-xs text-zinc-300 mt-0.5">
+                    <p class="text-xs text-slate-400 mt-0.5">
                         Localidade: São Paulo - SP • Atendimento WhatsApp: (11) 96602-8735
                     </p>
                 </div>
 
                 <nav aria-label="Links legais e privacidade" class="flex flex-wrap gap-3 text-xs font-semibold">
                     <button type="button" onclick="openLegalModal('privacidade')"
-                            class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 hover:text-amber-400 transition-colors cursor-pointer">
+                            class="px-3 py-2 rounded-lg bg-[#141a22] hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-sky-300 transition-colors cursor-pointer">
                         Política de Privacidade (LGPD)
                     </button>
                     <button type="button" onclick="openLegalModal('termos')"
-                            class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 hover:text-amber-400 transition-colors cursor-pointer">
+                            class="px-3 py-2 rounded-lg bg-[#141a22] hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-sky-300 transition-colors cursor-pointer">
                         Termos de Uso &amp; Direitos Autorais
                     </button>
                     <button type="button" onclick="openLegalModal('reembolso')"
-                            class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 hover:text-amber-400 transition-colors cursor-pointer">
+                            class="px-3 py-2 rounded-lg bg-[#141a22] hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-sky-300 transition-colors cursor-pointer">
                         Política de Reembolso
                     </button>
                     <button type="button" onclick="openLegalModal('exclusao')"
-                            class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-amber-400 hover:text-amber-300 transition-colors cursor-pointer">
+                            class="px-3 py-2 rounded-lg bg-[#141a22] hover:bg-slate-800 border border-slate-700 text-sky-300 hover:text-sky-200 transition-colors cursor-pointer">
                         Exclusão de Dados
                     </button>
                 </nav>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-300">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
                 <p>&copy; 2026 BS Montion — Bryan Souza de Jesus. Todos os direitos reservados.</p>
                 <p>Em conformidade com a LGPD (Lei nº 13.709/2018), Marco Civil da Internet e CDC.</p>
             </div>
@@ -442,51 +590,46 @@
 
     <!-- ==================== BANNER DE CONSENTIMENTO DE COOKIES (LGPD) ==================== -->
     <aside id="cookie-banner" role="region" aria-label="Aviso de privacidade e armazenamento local"
-           class="hidden fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-lg z-50 bg-zinc-900 border border-zinc-700 p-5 rounded-2xl shadow-2xl">
+           class="hidden fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-lg z-50 bg-[#141a22] border border-slate-700 p-5 rounded-2xl shadow-2xl">
         <div class="space-y-3">
-            <div class="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-sky-300 font-bold text-xs uppercase tracking-wider">
                 <i data-lucide="shield-check" aria-hidden="true" class="w-4 h-4"></i>
                 <span>Transparência e Cookies (LGPD)</span>
             </div>
-            <p class="text-xs text-zinc-200 leading-relaxed">
+            <p class="text-xs text-slate-300 leading-relaxed">
                 Este site <strong>não utiliza</strong> Google Analytics, pixels de anúncios ou cookies de rastreamento publicitário. Utilizamos apenas recursos técnicos essenciais para exibir o vídeo demonstrativo (Google Drive) e registrar sua preferência neste aviso. Saiba mais em nossa
-                <button type="button" onclick="openLegalModal('privacidade')" class="text-amber-400 underline font-semibold cursor-pointer">Política de Privacidade</button>.
+                <button type="button" onclick="openLegalModal('privacidade')" class="text-sky-300 underline font-semibold cursor-pointer">Política de Privacidade</button>.
             </p>
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
                 <button type="button" onclick="handleCookieConsent('accepted')"
-                        class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                        class="metallic-btn text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
                     Aceitar Essenciais
                 </button>
                 <button type="button" onclick="handleCookieConsent('rejected')"
-                        class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs px-4 py-2.5 rounded-xl border border-zinc-700 transition-colors cursor-pointer">
+                        class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition-colors cursor-pointer">
                     Recusar Opcionais
                 </button>
             </div>
         </div>
     </aside>
 
-    <!-- ==================== MODAL LEGAL (PRIVACIDADE, TERMOS, REEMBOLSO, EXCLUSÃO) ==================== -->
+    <!-- ==================== MODAL LEGAL ==================== -->
     <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
          class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-zinc-900 border border-zinc-700 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
-            <!-- Cabeçalho Modal -->
-            <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between gap-4">
+        <div class="bg-[#141a22] border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4">
                 <h3 id="modal-title" class="font-display font-extrabold text-lg text-white">Documento Legal</h3>
                 <button type="button" id="close-modal-btn" onclick="closeLegalModal()" aria-label="Fechar janela legal"
-                        class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white transition-colors cursor-pointer">
+                        class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white transition-colors cursor-pointer">
                     <i data-lucide="x" aria-hidden="true" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <!-- Conteúdo Modal -->
-            <div id="modal-body" class="p-6 overflow-y-auto space-y-4 text-sm text-zinc-200 leading-relaxed">
-                <!-- Preenchido via JS -->
-            </div>
+            <div id="modal-body" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-300 leading-relaxed"></div>
 
-            <!-- Rodapé Modal -->
-            <div class="px-6 py-4 border-t border-zinc-800 flex items-center justify-end gap-3">
+            <div class="px-6 py-4 border-t border-slate-800 flex items-center justify-end gap-3">
                 <button type="button" onclick="closeLegalModal()"
-                        class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold text-xs px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
+                        class="metallic-btn text-slate-950 font-extrabold text-xs px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
                     Entendi e Fechar
                 </button>
             </div>
@@ -499,6 +642,14 @@
         const FORMATTED_PHONE = "(11) 96602-8735";
 
         lucide.createIcons();
+
+        // Selecionar plano a partir dos cards de preço
+        function selectPlan(planValue) {
+            const select = document.getElementById("plan-select");
+            select.value = planValue;
+            document.getElementById("pedir").scrollIntoView({ behavior: "smooth" });
+            showToast("Opção selecionada no formulário!");
+        }
 
         // Gerenciamento de Consentimento de Cookies (LGPD)
         (function initCookieBanner() {
@@ -514,10 +665,11 @@
             showToast(choice === "accepted" ? "Preferência de privacidade salva." : "Cookies opcionais recusados.");
         }
 
-        // Envio do formulário para o WhatsApp (coleta mínima, sem banco de dados oculto)
+        // Envio do formulário para o WhatsApp
         document.getElementById("order-form").addEventListener("submit", function (event) {
             event.preventDefault();
 
+            const plan = document.getElementById("plan-select").value;
             const name = document.getElementById("client-name").value.trim();
             const segment = document.getElementById("store-segment").value.trim();
             const info = document.getElementById("product-info").value.trim();
@@ -529,11 +681,10 @@
             }
 
             const message =
-                `Olá, *BS Montion*! Gostaria de solicitar um vídeo comercial de *20 segundos* (*R$ 150,00*).\n\n` +
+                `Olá, *BS Montion*! Gostaria de solicitar um comercial.\n\n` +
+                `🎬 *Opção escolhida:* ${plan}\n` +
                 `🏪 *Cliente/Empresa:* ${name}\n` +
                 `📌 *Ramo/Segmento:* ${segment}\n` +
-                `🎬 *Duração:* 20 segundos (com locução)\n` +
-                `💰 *Valor:* R$ 150,00\n` +
                 `📦 *O que divulgar:* ${info}\n` +
                 `✅ *Aceite LGPD/Termos:* Confirmado no site.`;
 
@@ -561,17 +712,17 @@
             }, 3000);
         }
 
-        // Textos Legais Completos (Brasil: LGPD, CDC, Marco Civil e Lei de Direitos Autorais)
+        // Textos Legais Completos
         const LEGAL_DOCS = {
             privacidade: {
                 title: "Política de Privacidade e Proteção de Dados (LGPD)",
                 html: `
-                    <p><strong>Última atualização:</strong> Novembro de 2026</p>
+                    <p><strong>Última atualização:</strong> Dezembro de 2026</p>
                     <p>A <strong>BS Montion</strong> (sob responsabilidade de <strong>Bryan Souza de Jesus</strong>, CPF <strong>538.439.688-10</strong>) respeita a sua privacidade e cumpre integralmente a <strong>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 - LGPD)</strong> e o <strong>Marco Civil da Internet (Lei nº 12.965/2014)</strong>.</p>
                     <h4 class="font-bold text-white pt-2">1. Princípio da Minimização (Dados Coletados)</h4>
-                    <p>Este site <strong>não armazena</strong> dados pessoais em servidores próprios. No formulário de pedido, solicitamos apenas o mínimo estritamente necessário (seu nome/empresa, ramo de atuação e descrição do que deseja divulgar) para preencher automaticamente a mensagem de atendimento direto no seu WhatsApp.</p>
+                    <p>Este site <strong>não armazena</strong> dados pessoais em servidores próprios. No formulário de pedido, solicitamos apenas o mínimo estritamente necessário (opção desejada, seu nome/empresa, ramo de atuação e descrição do que deseja divulgar) para preencher automaticamente a mensagem de atendimento direto no seu WhatsApp.</p>
                     <h4 class="font-bold text-white pt-2">2. Cookies e Scripts de Terceiros</h4>
-                    <p>Não utilizamos Google Analytics, pixels de rastreamento ou cookies publicitários. Este site carrega recursos técnicos externos essenciais para seu funcionamento: hospedagem (Netlify), player de vídeo incorporado (Google Drive) e bibliotecas visuais (Tailwind CSS / Google Fonts / Lucide Icons), sujeitos às respectivas políticas dessas plataformas.</p>
+                    <p>Não utilizamos Google Analytics, pixels de rastreamento ou cookies publicitários. Este site carrega recursos técnicos externos essenciais para seu funcionamento: hospedagem (Vercel), player de vídeo incorporado (Google Drive) e bibliotecas visuais (Tailwind CSS / Google Fonts / Lucide Icons), sujeitos às respectivas políticas dessas plataformas.</p>
                     <h4 class="font-bold text-white pt-2">3. Seus Direitos e Canal do Encarregado (DPO)</h4>
                     <p>Nos termos do art. 18 da LGPD, você pode solicitar a confirmação, correção, anonimização ou <strong>exclusão definitiva</strong> de qualquer dado ou material enviado durante o atendimento pelo WhatsApp <strong>(11) 96602-8735</strong> (Encarregado: Bryan Souza de Jesus).</p>
                 `
@@ -580,14 +731,14 @@
                 title: "Termos de Uso e Direitos Autorais",
                 html: `
                     <p>Ao acessar o site da <strong>BS Montion</strong> (responsável: <strong>Bryan Souza de Jesus</strong>, CPF <strong>538.439.688-10</strong>) e contratar nossos serviços de produção audiovisual, você concorda com os termos abaixo:</p>
-                    <h4 class="font-bold text-white pt-2">1. Objeto do Serviço</h4>
-                    <p>Produção de vídeo comercial digital de até 20 segundos em formato vertical (9:16), incluindo edição dinâmica, trilha sonora e locução comercial personalizada para qualquer ramo de atuação, pelo valor de R$ 150,00 por unidade.</p>
+                    <h4 class="font-bold text-white pt-2">1. Objeto do Serviço e Valores</h4>
+                    <p>Produção de vídeos comerciais digitais em formato vertical (9:16), incluindo edição dinâmica, trilha sonora e locução comercial personalizada, nas opções avulsas (15s por R$ 50, 20s por R$ 80, 30s por R$ 100) ou pacotes (Quinzenal R$ 150, Mensal 4 vídeos R$ 280 e Fidelidade R$ 520).</p>
                     <h4 class="font-bold text-white pt-2">2. Direitos Autorais e Propriedade Intelectual (Lei nº 9.610/1998)</h4>
                     <p>Todo o conteúdo exibido neste site (marca BS Montion, identidade visual, roteiros e vídeo demonstrativo) é protegido pela Lei de Direitos Autorais. É proibida a cópia, download não autorizado ou uso comercial do vídeo de demonstração por terceiros.</p>
                     <h4 class="font-bold text-white pt-2">3. Materiais Enviados pelo Cliente</h4>
                     <p>O cliente declara possuir os direitos de uso e imagem sobre fotos, logotipos e marcas enviados à BS Montion para a produção do seu comercial, isentando a produtora de reclamações de terceiros sobre o material fornecido.</p>
                     <h4 class="font-bold text-white pt-2">4. Cessão de Uso do Vídeo Final</h4>
-                    <p>Após a quitação integral do valor acordado (R$ 150,00), o cliente recebe o direito de uso comercial ilimitado do vídeo finalizado em suas redes sociais, WhatsApp e anúncios.</p>
+                    <p>Após a quitação integral do valor acordado, o cliente recebe o direito de uso comercial ilimitado do vídeo finalizado em suas redes sociais, WhatsApp e anúncios.</p>
                 `
             },
             reembolso: {
@@ -610,11 +761,11 @@
                     <div class="pt-2">
                         <a href="https://wa.me/5511966028735?text=Ol%C3%A1%2C%20BS%20Montion!%20Com%20base%20no%20art.%2018%20da%20LGPD%2C%20solicito%20a%20exclus%C3%A3o%20definitiva%20dos%20meus%20dados%20pessoais%20e%20arquivos%20enviados."
                            target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-xs px-5 py-3.5 rounded-xl transition-colors">
+                           class="inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs px-5 py-3.5 rounded-xl transition-colors">
                             <span>Solicitar Exclusão via WhatsApp</span>
                         </a>
                     </div>
-                    <p class="text-xs text-zinc-300 pt-2">Prazo de atendimento: até 48 horas úteis após a solicitação, com envio de confirmação de exclusão.</p>
+                    <p class="text-xs text-slate-400 pt-2">Prazo de atendimento: até 48 horas úteis após a solicitação, com envio de confirmação de exclusão.</p>
                 `
             }
         };
@@ -637,7 +788,6 @@
             if (lastFocusedElement) lastFocusedElement.focus();
         }
 
-        // Fecha modal com a tecla ESC (Acessibilidade por teclado)
         document.addEventListener("keydown", function (e) {
             if (e.key === "Escape") {
                 const modal = document.getElementById("legal-modal");
@@ -647,7 +797,6 @@
             }
         });
 
-        // Fecha modal ao clicar fora da caixa
         document.getElementById("legal-modal").addEventListener("click", function (e) {
             if (e.target === this) closeLegalModal();
         });
